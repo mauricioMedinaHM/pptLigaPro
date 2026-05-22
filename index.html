@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liga Pro · Presentación Frontend</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ 1 · PORTADA ============ -->
+  <section class="slide dark" id="s1">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">01 / 16</span>
+    <p class="label">Sistema de gestión de torneos</p>
+    <h1>Liga Pro.<br/>Tu torneo, con la precisión del front office.</h1>
+    <p class="subtitle">
+      Plataforma self-service multi-deporte construida con Next.js 15 y React 19.
+      Una sola cuenta puede organizar torneos y, en paralelo, capitanear o jugar
+      en uno de sus equipos.
+    </p>
+    <div class="stack-tags">
+      <span>Next.js 15</span><span>React 19</span><span>TypeScript</span>
+      <span>Tailwind v4</span><span>shadcn / Base UI</span><span>Motion</span>
+    </div>
+  </section>
+
+  <!-- ============ 2 · ¿QUÉ ES? ============ -->
+  <section class="slide" id="s2">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">02 / 16</span>
+    <p class="label">Visión general</p>
+    <h2>¿Qué resuelve Liga Pro?</h2>
+    <div class="divider-line"></div>
+    <p class="subtitle">
+      Organiza tu liga, eliminatoria o fase de grupos sin depender de un
+      administrador externo. Tú creas la cuenta, configuras las reglas y, si te
+      apuntas a un equipo, también eres capitán o jugador.
+    </p>
+    <div class="grid-3">
+      <article class="card">
+        <div class="icon">①</div>
+        <h3>Crea torneos en 4 pasos</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Liga, eliminatoria o grupos + playoffs, con reglas y puntuación a tu medida.
+        </p>
+      </article>
+      <article class="card">
+        <div class="icon">②</div>
+        <h3>Organizador + capitán</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Una sola cuenta para gestionar la liga y a la vez capitanear tu equipo.
+        </p>
+      </article>
+      <article class="card">
+        <div class="icon">③</div>
+        <h3>Fixture automático</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Programa fechas, sedes y arbitraje. Confirma convocatorias por equipo.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 3 · ROLES Y FLUJO ============ -->
+  <section class="slide cream" id="s3">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">03 / 16</span>
+    <p class="label">Arquitectura de usuarios</p>
+    <h2>Tres roles, una sola cuenta</h2>
+    <div class="divider-line"></div>
+    <div class="grid-3" style="margin-top:24px;">
+      <article class="card">
+        <span class="role-chip chip-admin">Organizador</span>
+        <h3 style="margin-top:16px;">Dueño de la organización</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Crea torneos, inscribe equipos, programa partidos, valida sanciones y
+          configura las reglas del campeonato.
+        </p>
+        <span class="route" style="margin-top:12px;">/admin/*</span>
+      </article>
+      <article class="card">
+        <span class="role-chip chip-captain">Capitán</span>
+        <h3 style="margin-top:16px;">Líder del equipo</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Gestiona el plantel, confirma convocatorias, consulta el calendario y
+          ve la tabla de posiciones del torneo.
+        </p>
+        <span class="route" style="margin-top:12px;">/capitan/*</span>
+      </article>
+      <article class="card">
+        <span class="role-chip chip-player">Jugador</span>
+        <h3 style="margin-top:16px;">Carnet digital</h3>
+        <p style="color:var(--on-surface-variant); font-size:14px;">
+          Su perfil, próximos partidos, goles y estado disciplinario.
+          Sin gestión, solo cancha.
+        </p>
+        <span class="route" style="margin-top:12px;">/jugador/*</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 4 · DIAGRAMA DE FLUJO ============ -->
+  <section class="slide dark" id="s4">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">04 / 16</span>
+    <p class="label">Flujo de navegación</p>
+    <h2>Cómo entra cada usuario</h2>
+    <div class="divider-line" style="background:var(--primary-fixed-dim);"></div>
+    <div class="flow">                ┌──────────────────────────────┐
+                │      Landing  (/)            │
+                │  Crear cuenta · Iniciar sesión│
+                └───────────────┬──────────────┘
+                                │
+                ┌───────────────┴───────────────┐
+                ▼                               ▼
+        ┌───────────────┐               ┌──────────────┐
+        │  /registro    │               │   /login     │
+        └───────┬───────┘               └──────┬───────┘
+                └───────────────┬───────────────┘
+                                ▼
+              ┌──────────────────────────────────┐
+              │  /seleccionar-organizacion       │
+              │  Hub multi-rol (cambiar contexto)│
+              └──┬───────────────┬───────────────┬──┘
+                 ▼               ▼               ▼
+       ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
+       │ ORGANIZADOR  │  │   CAPITÁN    │  │   JUGADOR    │
+       │ /admin/...   │  │ /capitan/... │  │ /jugador/... │
+       └──────────────┘  └──────────────┘  └──────────────┘
+              │                 │                 │
+        ┌─────┴─────┐     ┌─────┴─────┐     ┌─────┴─────┐
+        Dashboard         Dashboard         Dashboard
+        Torneos           Plantel           (perfil)
+        Partidos          Calendario        Mis partidos
+        Equipos           Torneo            Estadísticas
+        Sanciones         Reportes
+        Configuración     Partido [id]</div>
+  </section>
+
+  <!-- ============ 5 · STACK Y CAPAS ============ -->
+  <section class="slide" id="s5">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">05 / 16</span>
+    <p class="label">Arquitectura técnica</p>
+    <h2>Cómo se comunica el frontend con el backend</h2>
+    <div class="divider-line"></div>
+    <div class="grid-2">
+      <div>
+        <h3>Frontend</h3>
+        <ul class="features">
+          <li><span class="bullet">N</span><span><b>Next.js App Router</b> · rutas por carpeta en <code>app/</code>, server components por defecto.</span></li>
+          <li><span class="bullet">R</span><span><b>React 19</b> · Server Actions para mutaciones, formularios progresivos.</span></li>
+          <li><span class="bullet">T</span><span><b>Tailwind v4 + design tokens</b> · paleta "Pro-Athletic Performance" con color primario naranja <code>#a04100</code>.</span></li>
+          <li><span class="bullet">U</span><span><b>shadcn / Base UI</b> · botones, formularios, tablas accesibles.</span></li>
+          <li><span class="bullet">M</span><span><b>Motion</b> · animaciones FadeIn y Stagger en dashboards y listados.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Backend (consumo previsto)</h3>
+        <ul class="features">
+          <li><span class="bullet">A</span><span><b>REST / JSON</b> sobre <code>/api/v1</code> con autenticación por sesión + JWT.</span></li>
+          <li><span class="bullet">O</span><span><b>Multi-tenant por organización</b> · todos los endpoints filtran por <code>orgId</code>.</span></li>
+          <li><span class="bullet">R</span><span><b>RBAC</b> · organizador, capitán y jugador con permisos diferentes.</span></li>
+          <li><span class="bullet">S</span><span><b>Recursos clave:</b> Tournament, Team, Match, Player, Sanction, Roster.</span></li>
+          <li><span class="bullet">L</span><span><b>Almacenamiento</b> · escudos, fotos y media en bucket privado.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6 · PÁGINA PRINCIPAL ============ -->
+  <section class="slide cream" id="s6">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">06 / 16</span>
+    <div class="grid-2">
+      <div>
+        <p class="label">Vista pública</p>
+        <h2>Página principal</h2>
+        <span class="route">/</span>
+        <p class="subtitle">
+          Punto de entrada al sistema. Presenta la propuesta de valor y deriva al
+          registro (organizador) o a la unión por código (jugador).
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/public/stats<span class="desc">KPIs públicos (torneos activos, equipos).</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/auth/session<span class="desc">Detecta si ya hay sesión iniciada para redirigir.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/pagina-principal.png" alt="Página principal" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 7 · REGISTRO ============ -->
+  <section class="slide" id="s7">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">07 / 16</span>
+    <div class="grid-2">
+      <div>
+        <p class="label">Onboarding</p>
+        <h2>Registro de organizador</h2>
+        <span class="route">/registro</span>
+        <p class="subtitle">
+          Crea la cuenta y, opcionalmente, marca "inscríbeme como capitán" para
+          activar el doble rol desde el primer día.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">POST</span><code>/api/v1/auth/register<span class="desc">Crea usuario + organización inicial.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/auth/login<span class="desc">Inicia sesión tras el registro.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/catalog/sports<span class="desc">Lista de deportes para el selector.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/registro.png" alt="Registro" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 8 · SOPORTE ============ -->
+  <section class="slide cream" id="s8">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">08 / 16</span>
+    <div class="grid-2">
+      <div>
+        <p class="label">Centro de ayuda</p>
+        <h2>Soporte y FAQs</h2>
+        <span class="route">/soporte</span>
+        <p class="subtitle">
+          Página pública con preguntas frecuentes y canales de contacto.
+          Accesible desde cualquier pantalla del sistema.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/support/faqs<span class="desc">Listado paginado de preguntas frecuentes.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/support/tickets<span class="desc">Crea ticket de soporte (email / chat).</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/soporte.png" alt="Soporte" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 9 · ORGANIZADOR DASHBOARD ============ -->
+  <section class="slide" id="s9">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">09 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Dashboard del organizador</h2>
+        <span class="route">/admin/dashboard</span>
+        <p class="subtitle">
+          KPIs en vivo de la organización: torneos activos, partidos del día,
+          equipos registrados y sanciones pendientes. Próximos partidos y top 3.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/orgs/:id/stats<span class="desc">KPIs principales del panel.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/matches?status=upcoming&limit=4<span class="desc">Próximos partidos.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/tournaments/:id/standings?top=3<span class="desc">Top 3 de la tabla.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/activity?orgId=:id<span class="desc">Feed de actividad reciente.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-dashboard.png" alt="Admin dashboard" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 10 · ORGANIZADOR TORNEOS ============ -->
+  <section class="slide cream" id="s10">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">10 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Torneos</h2>
+        <span class="route">/admin/torneos</span>
+        <p class="subtitle">
+          Lista completa de torneos con su formato (Liga / Eliminatoria /
+          Grupos + Playoffs), estado y jornada actual. Botón para crear nuevo
+          torneo (wizard de 4 pasos).
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/tournaments?orgId=:id<span class="desc">Lista de torneos de la organización.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/tournaments<span class="desc">Crear torneo (wizard).</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/tournaments/:id<span class="desc">Detalle con fases, equipos y fixture.</span></code></li>
+          <li><span class="method">PATCH</span><code>/api/v1/tournaments/:id<span class="desc">Editar configuración / cerrar fase.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-torneos.png" alt="Admin torneos" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 11 · ORGANIZADOR PARTIDOS ============ -->
+  <section class="slide" id="s11">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">11 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Partidos</h2>
+        <span class="route">/admin/partidos</span>
+        <p class="subtitle">
+          Programación, resultados y estado de cada encuentro (Programado / En
+          vivo / Finalizado). Permite reasignar cancha, hora y árbitro.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/matches?orgId=:id&date=YYYY-MM<span class="desc">Listado por mes / torneo.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/matches<span class="desc">Crear partido manual.</span></code></li>
+          <li><span class="method">PATCH</span><code>/api/v1/matches/:id<span class="desc">Editar hora, cancha o estado.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/matches/:id/result<span class="desc">Cargar resultado y eventos.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-partidos.png" alt="Admin partidos" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 12 · ORGANIZADOR EQUIPOS ============ -->
+  <section class="slide cream" id="s12">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">12 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Equipos</h2>
+        <span class="route">/admin/equipos</span>
+        <p class="subtitle">
+          Inscripción y administración de equipos en cada torneo. Cada equipo
+          tiene un capitán responsable de su plantel. Importación masiva por CSV.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/teams?orgId=:id<span class="desc">Equipos de la organización.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/teams<span class="desc">Crear equipo + invitar capitán.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/teams/import<span class="desc">Importación masiva CSV.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/teams/:id/captain<span class="desc">Asignar / cambiar capitán.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-equipos.png" alt="Admin equipos" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 13 · ORGANIZADOR SANCIONES ============ -->
+  <section class="slide" id="s13">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">13 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Sanciones</h2>
+        <span class="route">/admin/sanciones</span>
+        <p class="subtitle">
+          Registro de tarjetas, expulsiones y suspensiones por jugador.
+          Severidad Leve / Moderada / Grave con estado Pendiente o Aplicada.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/sanctions?orgId=:id<span class="desc">Listado filtrable por torneo y severidad.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/sanctions<span class="desc">Registrar nueva sanción.</span></code></li>
+          <li><span class="method">PATCH</span><code>/api/v1/sanctions/:id/apply<span class="desc">Aprobar y aplicar la sanción.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/players/:id/disciplinary<span class="desc">Historial disciplinario del jugador.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-sanciones.png" alt="Admin sanciones" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 14 · ORGANIZADOR CONFIGURACIÓN ============ -->
+  <section class="slide cream" id="s14">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">14 / 16</span>
+    <span class="role-chip chip-admin" style="margin-bottom:8px;">Organizador</span>
+    <div class="grid-2">
+      <div>
+        <h2>Configuración</h2>
+        <span class="route">/admin/configuracion</span>
+        <p class="subtitle">
+          Ajustes de la organización: datos generales, branding, miembros del
+          staff, reglas por defecto y privacidad del torneo.
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/orgs/:id<span class="desc">Datos de la organización.</span></code></li>
+          <li><span class="method">PATCH</span><code>/api/v1/orgs/:id<span class="desc">Actualizar nombre, escudo, lema.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/orgs/:id/members<span class="desc">Staff con sus roles.</span></code></li>
+          <li><span class="method">POST</span><code>/api/v1/orgs/:id/invitations<span class="desc">Invitar nuevos miembros.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/admin-configuracion.png" alt="Admin configuración" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 15 · CAPITÁN DASHBOARD ============ -->
+  <section class="slide" id="s15">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">15 / 16</span>
+    <span class="role-chip chip-captain" style="margin-bottom:8px;">Capitán</span>
+    <div class="grid-2">
+      <div>
+        <h2>Dashboard del capitán</h2>
+        <span class="route">/capitan/dashboard</span>
+        <p class="subtitle">
+          Resumen del equipo: posición, puntos, próximo partido, disponibilidad
+          del plantel y tareas pendientes (convocatoria, dorsales, escudo).
+        </p>
+        <h3 style="margin-top:24px;">Endpoints que consume</h3>
+        <ul class="endpoints">
+          <li><span class="method">GET</span><code>/api/v1/teams/:id/summary<span class="desc">KPIs del equipo (pos., pts, DG).</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/teams/:id/next-match<span class="desc">Próximo partido y rival.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/teams/:id/roster<span class="desc">Plantel con disponibilidad.</span></code></li>
+          <li><span class="method">GET</span><code>/api/v1/teams/:id/tasks<span class="desc">Pendientes del capitán.</span></code></li>
+        </ul>
+      </div>
+      <div class="shot"><img src="images/capitan-dashboard.png" alt="Capitán dashboard" /></div>
+    </div>
+  </section>
+
+  <!-- ============ 16 · CAPITÁN PLANTEL + RESTO + JUGADOR (resumen) ============ -->
+  <section class="slide dark" id="s16">
+    <div class="brand-bar"><span class="logo">LP</span> Liga Pro</div>
+    <span class="page-num">16 / 16</span>
+    <p class="label">Vistas adicionales</p>
+    <h2>Capitán y Jugador · resto del flujo</h2>
+    <div class="divider-line" style="background:var(--primary-fixed-dim);"></div>
+
+    <div class="grid-3" style="margin-top:24px;">
+      <article class="card">
+        <span class="role-chip chip-captain">Capitán</span>
+        <h3 style="margin-top:12px;">Plantel</h3>
+        <span class="route">/capitan/plantel</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Dorsales, estado físico y disciplinario.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>GET</b> /api/v1/teams/:id/players
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="role-chip chip-captain">Capitán</span>
+        <h3 style="margin-top:12px;">Calendario</h3>
+        <span class="route">/capitan/calendario</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Fixture completo del equipo por jornada.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>GET</b> /api/v1/teams/:id/fixtures
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="role-chip chip-captain">Capitán</span>
+        <h3 style="margin-top:12px;">Torneo</h3>
+        <span class="route">/capitan/torneo</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Tabla de posiciones y estadísticas del torneo donde compite.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>GET</b> /api/v1/tournaments/:id/standings
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="role-chip chip-captain">Capitán</span>
+        <h3 style="margin-top:12px;">Reportes</h3>
+        <span class="route">/capitan/reportes</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Estadísticas del equipo y goleadores propios.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>GET</b> /api/v1/teams/:id/reports
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="role-chip chip-player">Jugador</span>
+        <h3 style="margin-top:12px;">Unirse a equipo</h3>
+        <span class="route">/jugador/unirse</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Ingreso con código de invitación o solicitud por búsqueda.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>POST</b> /api/v1/teams/join
+        </p>
+      </article>
+
+      <article class="card">
+        <span class="role-chip chip-player">Jugador</span>
+        <h3 style="margin-top:12px;">Mi carnet</h3>
+        <span class="route">/jugador/dashboard</span>
+        <p style="font-size:13px; color:rgba(255,237,230,0.75); margin-top:8px;">
+          Dorsal, goles, partidos jugados y estado disciplinario personal.
+        </p>
+        <p style="font-size:12px; color:var(--primary-fixed-dim); margin-top:8px;">
+          <b>GET</b> /api/v1/players/:id/profile
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <div class="nav-hint">↑ ↓  · scroll para navegar</div>
+
+  <script>
+    // Navegación con teclas: PageUp/PageDown y flechas
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    const goTo = (i) => {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      slides[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+    document.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); goTo(current + 1); }
+      if (['ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); goTo(current - 1); }
+    });
+    // Detecta el slide visible para el navegador interno
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.55) {
+          current = slides.indexOf(entry.target);
+        }
+      });
+    }, { threshold: [0.55] });
+    slides.forEach(s => io.observe(s));
+  </script>
+</body>
+</html>
